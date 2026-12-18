@@ -1,0 +1,20 @@
+@font-face {
+    font-family: 'Epilogue';
+    src: url('../assets/fonts/Epilogue-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Epilogue-Bold';
+    src: url('../assets/fonts/Epilogue-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Epilogue-ExtraBold';
+    src: url('../assets/fonts/Epilogue-ExtraBold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}

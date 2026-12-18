@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GPU Compute Cluster – Revival27</title>
+  <meta name="description" content="Revival27 operates an on-prem GPU compute setup based on NVIDIA GPUs and AMD Threadripper for video generation and applied deep learning workloads.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GPU Compute Cluster – Revival27">
+  <meta property="og:description" content="On-prem NVIDIA GPU cluster for video generation and applied deep learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://revival27.hu/gpu-compute.html">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+  <link rel="apple-touch-icon" href="images/webclip.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/revival27-hu.css">
+
+  <style>
+    /* Page-specific styles */
+    .gpu-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: var(--space-3xl) 0 var(--space-2xl);
+      color: var(--color-white);
+      margin-top: 64px;
+    }
+
+    .gpu-hero .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+
+    .gpu-hero-label {
+      display: inline-block;
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .gpu-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--space-md);
+      color: var(--color-white);
+    }
+
+    .gpu-hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-lg);
+      transition: color var(--transition-fast);
+    }
+
+    .back-link:hover {
+      color: var(--color-white);
+    }
+
+    .back-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Image gallery */
+    .gpu-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.75rem;
+      margin: var(--space-2xl) 0;
+    }
+
+    .gpu-gallery img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .gpu-gallery {
+        grid-template-columns: 1fr;
+      }
+      .gpu-gallery img {
+        height: 260px;
+      }
+    }
+
+    /* Content section */
+    .gpu-content {
+      padding: var(--space-2xl) 0;
+    }
+
+    .gpu-content .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+
+    .gpu-body {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .gpu-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gpu-description p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--color-text);
+      margin-bottom: var(--space-md);
+    }
+
+    .gpu-description p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Capabilities card */
+    .capabilities-card {
+      background: var(--color-bg-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--color-secondary);
+      position: static;
+    }
+
+    .capabilities-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-secondary);
+      margin-bottom: var(--space-md);
+    }
+
+    .capabilities-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .capabilities-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--color-text);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .capabilities-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cap-dot {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      margin-top: 0.4rem;
+    }
+
+    /* CTA */
+    .gpu-cta {
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: var(--space-2xl) 0;
+      text-align: center;
+    }
+
+    .gpu-cta .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+
+    .gpu-cta h2 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: var(--space-sm);
+    }
+
+    .gpu-cta p {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: var(--space-lg);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <img src="images/Revival27_logo_transparent_131.png" alt="Revival27">
+      </a>
+      <div class="navbar-menu" id="navMenu">
+        <a href="index.html#about" class="navbar-link">About</a>
+        <a href="index.html#references" class="navbar-link">References</a>
+        <a href="index.html#team" class="navbar-link">Team</a>
+        <a href="index.html#contact" class="btn btn-primary">Contact</a>
+      </div>
+      <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="gpu-hero">
+    <div class="container">
+      <a href="index.html#references" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to references
+      </a>
+      <div class="gpu-hero-label">Infrastructure</div>
+      <h1>GPU Compute Cluster for Video Generation &amp; Applied Deep Learning</h1>
+      <p class="gpu-hero-subtitle">
+        An on-prem NVIDIA GPU compute setup built and operated by Revival27 — designed for video generation workloads and production-grade deep learning pipelines on annotated image datasets.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <section class="gpu-content">
+    <div class="container">
+
+      <!-- Image gallery -->
+      <div class="gpu-gallery">
+        <img src="images/gpu/gpu-cluster-1.jpeg" alt="GPU compute cluster — full system view" loading="eager">
+        <img src="images/gpu/gpu-cluster-2.jpeg" alt="GPU cluster — NVIDIA cards and cooling detail" loading="lazy">
+        <img src="images/gpu/gpu-cluster-3.jpg" alt="GPU cluster — open chassis with multi-GPU array" loading="lazy">
+      </div>
+
+      <!-- Description + capabilities -->
+      <div class="gpu-body">
+        <div class="gpu-description">
+          <p>
+            We built and operate an on-prem GPU compute setup based on NVIDIA GPUs and an AMD Threadripper platform. It is used for two primary workloads: (1) video generation on our in-house platform assembled from carefully selected open-source components, and (2) training and running deep learning models on annotated image datasets to solve practical computer-vision problems — detection, segmentation, classification, and related pipelines.
+          </p>
+          <p>
+            The servers are deployed in a separate subnet and can be allocated flexibly as either an internal R&amp;D resource or an external project compute backend. This allows us to run data-intensive experiments and production-grade inference without coupling compute capacity to individual projects or local workstations.
+          </p>
+          <p>
+            The video generation platform is assembled from carefully chosen open-source components, giving us the flexibility to integrate new models and pipelines as the field evolves. For computer vision work, we maintain training and inference workflows across a range of tasks: object detection, semantic segmentation, instance segmentation, and image classification — all grounded in real annotated datasets rather than synthetic benchmarks.
+          </p>
+          <p>
+            The isolated network segment enables secure utilization for both internal experimentation and external client-facing compute needs, without the overhead or latency constraints of cloud-only setups.
+          </p>
+        </div>
+
+        <div class="capabilities-card">
+          <h3>Key capabilities</h3>
+          <ul class="capabilities-list">
+            <li>
+              <span class="cap-dot"></span>
+              NVIDIA GPU acceleration + AMD Threadripper compute base
+            </li>
+            <li>
+              <span class="cap-dot"></span>
+              Video generation workflows on a modular, open-source-based platform
+            </li>
+            <li>
+              <span class="cap-dot"></span>
+              Training &amp; inference on annotated image corpora for applied computer vision
+            </li>
+            <li>
+              <span class="cap-dot"></span>
+              Detection, segmentation, and classification pipelines
+            </li>
+            <li>
+              <span class="cap-dot"></span>
+              Isolated network segment for secure internal/external utilization
+            </li>
+            <li>
+              <span class="cap-dot"></span>
+              Flexible allocation as R&amp;D resource or project compute backend
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="gpu-cta">
+    <div class="container">
+      <h2>Need compute for your project?</h2>
+      <p>Talk to us about allocating capacity for your deep learning or video generation workload.</p>
+      <a href="index.html#contact" class="btn btn-primary">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="images/27_white.png" alt="Revival27">
+        </div>
+        <p class="footer-text">
+          Copyright © <span id="currentYear"></span> Revival27 RDI Kft. All rights reserved.
+        </p>
+        <p class="footer-motto">
+          Understanding Consulting. Data. Mathematics. AI.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
