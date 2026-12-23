@@ -1,0 +1,171 @@
+# Sveltia CMS (Decap-compatible) configuration.
+# Every save is a commit to the GitHub repo; the "Build site" GitHub Action
+# then regenerates index.html from content/*.json.
+backend:
+  name: github
+  repo: mihaly27/testRepo123
+  branch: main
+  commit_messages:
+    create: "CMS: create {{collection}} “{{slug}}”"
+    update: "CMS: update {{collection}} “{{slug}}”"
+    delete: "CMS: delete {{collection}} “{{slug}}”"
+    uploadMedia: "CMS: upload “{{path}}”"
+    deleteMedia: "CMS: delete “{{path}}”"
+
+media_folder: images
+public_folder: images
+
+collections:
+  - name: pages
+    label: Főoldal
+    editor:
+      preview: false
+    files:
+      # ---------------------------------------------------------------- Home
+      - name: home
+        label: Főoldal szövegei
+        file: content/home.json
+        format: json
+        fields:
+          - name: meta
+            label: SEO / megosztás
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Oldal címe (böngészőfül), widget: string }
+              - { name: description, label: Leírás (keresők), widget: text }
+              - { name: og_title, label: Megosztási cím, widget: string }
+              - { name: og_description, label: Megosztási leírás, widget: text }
+              - { name: twitter_description, label: Twitter leírás, widget: text }
+          - name: hero
+            label: Hero (nyitó blokk)
+            widget: object
+            fields:
+              - { name: title_strong, label: Cím (kiemelt rész), widget: string }
+              - { name: title_rest, label: Cím (második sor), widget: string }
+              - { name: subtitle, label: Alcím, widget: text }
+              - { name: cta_primary, label: Elsődleges gomb, widget: string }
+              - { name: cta_secondary, label: Másodlagos gomb, widget: string }
+              - name: chips
+                label: Címkék
+                widget: list
+                field: { name: chip, label: Címke, widget: string }
+          - name: about
+            label: What we do
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - { name: text, label: Bevezető, widget: text }
+              - name: items
+                label: Pontok
+                widget: list
+                field: { name: item, label: Pont, widget: string }
+          - name: why
+            label: Why Revival27
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - { name: text, label: Bevezető, widget: text }
+              - name: cards
+                label: Kártyák
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Cím, widget: string }
+                  - { name: text, label: Szöveg, widget: string }
+          - name: academic
+            label: Academic collaboration
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - name: paragraphs
+                label: Bekezdések
+                widget: list
+                field: { name: paragraph, label: Bekezdés, widget: text }
+              - { name: highlight, label: Kiemelt mondat, widget: string }
+              - { name: image, label: Kép, widget: image }
+          - name: services
+            label: Services
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - name: tiles
+                label: Szolgáltatások
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Megnevezés, widget: string }
+                  - name: icon
+                    label: Ikon
+                    widget: select
+                    default: code
+                    options:
+                      - { label: Rétegek, value: layers }
+                      - { label: Rács, value: grid }
+                      - { label: Grafikon, value: chart }
+                      - { label: Szenzor, value: sensor }
+                      - { label: Edge eszköz, value: edge }
+                      - { label: Kód / fejlesztés, value: code }
+          - name: process
+            label: How we work
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - name: steps
+                label: Lépések
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Cím, widget: string }
+                  - { name: text, label: Szöveg, widget: string }
+          - name: contact
+            label: Kapcsolat
+            widget: object
+            fields:
+              - { name: heading, label: Cím, widget: string }
+              - { name: text, label: Szöveg, widget: text }
+              - { name: button, label: Gomb felirata, widget: string }
+              - { name: email, label: E-mail, widget: string }
+              - { name: phone, label: Telefon, widget: string }
+              - { name: address, label: Cím, widget: string }
+          - name: footer
+            label: Lábléc
+            widget: object
+            collapsed: true
+            fields:
+              - { name: company, label: Cégnév, widget: string }
+              - { name: vat, label: Adószám, widget: string }
+              - { name: motto, label: Mottó, widget: string }
+
+      # ---------------------------------------------------------------- Team
+      - name: team
+        label: Csapat
+        file: content/team.json
+        format: json
+        fields:
+          - { name: heading, label: Cím, widget: string }
+          - { name: text, label: Bevezető, widget: text }
+          - name: members
+            label: Csapattagok
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Név, widget: string }
+              - { name: photo, label: Fotó, widget: image }
+
+      # ---------------------------------------------------------- References
+      - name: references
+        label: Referenciák
+        file: content/references.json
+        format: json
+        fields:
+          - { name: heading, label: Cím, widget: string }
+          - name: items
+            label: Referenciák
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Cím, widget: string }
+              - { name: text, label: Leírás, widget: text }
+              - { name: link_text, label: Link felirata, widget: string, required: false }
+              - { name: url, label: "Link (aloldal, pl. heimdall-en.html, vagy https://…)", widget: string, required: false }

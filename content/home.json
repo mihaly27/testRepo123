@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Revival27 – Understanding Consulting for Data, Math, and AI",
+    "description": "Revival27 is a consulting-driven engineering team specializing in mathematical applications, data visualization, and practical AI solutions.",
+    "og_title": "Revival27 – Understanding Consulting",
+    "og_description": "We design mathematically grounded solutions, turn complex data into clear decisions, and deliver production-grade AI and visualization systems.",
+    "twitter_description": "Mathematical applications, data visualization, and practical AI solutions."
+  },
+  "hero": {
+    "title_strong": "Understanding Consulting",
+    "title_rest": "for Data, Math, and AI",
+    "subtitle": "We design mathematically grounded solutions, turn complex data into clear decisions, and deliver production-grade AI and visualization systems—end to end.",
+    "cta_primary": "Talk to us",
+    "cta_secondary": "See references",
+    "chips": [
+      "Mathematical modeling",
+      "Data visualization",
+      "AI pipelines",
+      "Edge AI",
+      "Custom development"
+    ]
+  },
+  "about": {
+    "heading": "What we do",
+    "text": "Revival27 is a consulting-driven engineering team specializing in mathematical applications, data visualization, and the practical use of AI. We combine rigorous theory with hands-on delivery, building custom software that is reliable, explainable, and fit for real operations.",
+    "items": [
+      "Mathematical modeling and algorithm design for complex real-world systems",
+      "AI solution design: data pipelines, training workflows, deployment patterns",
+      "Decision-grade data visualization: dashboards, time-series analytics, sensor data",
+      "Edge AI enablement: turning hardware into reliable on-device inference platforms",
+      "Custom software development from concept to production"
+    ]
+  },
+  "why": {
+    "heading": "Why Revival27",
+    "text": "Our work is defined by clarity, correctness, and accountability. We put strong emphasis on solid theoretical foundations, because that is what makes systems robust, scalable, and defensible—especially in regulated or high-impact domains.",
+    "cards": [
+      { "title": "Consulting first", "text": "We map the real decision problem before writing code" },
+      { "title": "Mathematics at the core", "text": "Not \"AI for AI's sake\"—rigorous foundations for every solution" },
+      { "title": "Engineering discipline", "text": "Maintainable, testable, production-ready delivery" },
+      { "title": "Creative R&D mindset", "text": "Experimentation is built into our process" }
+    ]
+  },
+  "academic": {
+    "heading": "Academic collaboration",
+    "paragraphs": [
+      "We actively collaborate with the University of Szeged (SZTE) and maintain a talent pathway: several colleagues began with us during their professional internship and later joined the team full-time.",
+      "This helps us stay close to research-grade thinking while delivering industry-grade systems."
+    ],
+    "highlight": "We value long-term partnerships—technical, academic, and operational.",
+    "image": "images/csapat_fekvo3.png"
+  },
+  "services": {
+    "heading": "Services",
+    "tiles": [
+      { "title": "AI Solution Architecture & Pipelines", "icon": "layers" },
+      { "title": "Mathematical Modeling & Optimization", "icon": "grid" },
+      { "title": "Data Visualization & Dashboarding", "icon": "chart" },
+      { "title": "Sensor Data & Time-Series Analytics", "icon": "sensor" },
+      { "title": "Edge AI Hardware Enablement", "icon": "edge" },
+      { "title": "Custom Software Development", "icon": "code" }
+    ]
+  },
+  "process": {
+    "heading": "How we work",
+    "steps": [
+      { "title": "Understand", "text": "Clarify decisions, constraints, and success criteria" },
+      { "title": "Model", "text": "Structure data, define math/AI approach, validate feasibility" },
+      { "title": "Build", "text": "Implement pipelines, algorithms, dashboards, and systems" },
+      { "title": "Deploy & support", "text": "Production rollout, monitoring, iteration" }
+    ]
+  },
+  "contact": {
+    "heading": "Let's build something that works in the real world",
+    "text": "If you need a mathematically sound, clearly visualized, AI-ready solution—tell us what decision you need to make, and we will design the system around it.",
+    "button": "Send a message",
+    "email": "office@revival27.com",
+    "phone": "+36 70 198 8494",
+    "address": "6723, Római körút 21"
+  },
+  "footer": {
+    "company": "Revival27 RDI Kft.",
+    "vat": "HU13202013",
+    "motto": "Understanding Consulting. Data. Mathematics. AI."
+  }
+}

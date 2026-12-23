@@ -1,0 +1,11 @@
+{
+  "heading": "A fresh team with strong fundamentals",
+  "text": "We are a consulting-minded engineering team with a practical bias: deliver value, keep it correct, and make it maintainable. We enjoy challenging problems, experimental development, and solutions that stand up to real usage.",
+  "members": [
+    { "name": "Mihály", "photo": "images/misi.jpeg" },
+    { "name": "Anikó", "photo": "images/aniko.jpg" },
+    { "name": "Viola", "photo": "images/viola.jpeg" },
+    { "name": "Veronika", "photo": "images/veronika.jpeg" },
+    { "name": "Máté", "photo": "images/mate.jpeg" }
+  ]
+}

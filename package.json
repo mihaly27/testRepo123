@@ -1,0 +1,11 @@
+{
+  "name": "revival27-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "nunjucks": "^3.2.4"
+  }
+}

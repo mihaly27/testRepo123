@@ -1,0 +1,23 @@
+{
+  "heading": "Selected references",
+  "items": [
+    {
+      "title": "Heimdall – Smart Parking AI",
+      "text": "We designed and implemented the mathematical logic, built the AI pipeline, and delivered the core algorithmic layer powering the system's intelligence and decision rules.",
+      "link_text": "View Heimdall",
+      "url": "heimdall-en.html"
+    },
+    {
+      "title": "Soil4Nature – Agri Data Visualization",
+      "text": "An agriculture-focused platform centered on data visualization, sensor integration, and clear presentation of time-series data for operational decision-making.",
+      "link_text": "View Soil4Nature",
+      "url": "https://soil4nature.eu/landing/"
+    },
+    {
+      "title": "GPU Compute Cluster & Applied Deep Learning",
+      "text": "We built and operate an on-prem NVIDIA GPU compute setup for video generation and deep learning workloads — detection, segmentation, classification — deployable as internal R&D or external project compute.",
+      "link_text": "See the infrastructure",
+      "url": "gpu-compute.html"
+    }
+  ]
+}
